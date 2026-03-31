@@ -3,11 +3,7 @@
  * Handles special card effects and game rule enforcement
  */
 
-import {
-    Card,
-    GameState,
-    Player
-} from "./types";
+import type { Card, GameState, Player } from "./types";
 
 export class RuleEngine {
   /**

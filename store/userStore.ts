@@ -67,7 +67,7 @@ export const useUserStore = create<UserStoreState>()(
       stats: defaultStats,
       isFirstLaunch: true,
 
-      createProfile: (displayName, avatar) => {
+      createProfile: (displayName: string, avatar: string) => {
         const profile: UserProfile = {
           id: `user_${Date.now()}`,
           displayName,
@@ -78,8 +78,8 @@ export const useUserStore = create<UserStoreState>()(
         set({ profile, isFirstLaunch: false });
       },
 
-      updateProfile: (displayName, avatar) => {
-        set((state) => ({
+      updateProfile: (displayName: string, avatar: string) => {
+        set((state: UserStoreState) => ({
           profile: state.profile
             ? { ...state.profile, displayName, avatar }
             : null,
@@ -90,8 +90,8 @@ export const useUserStore = create<UserStoreState>()(
         return get().profile;
       },
 
-      recordGameResult: (gameType, isWin) => {
-        set((state) => {
+      recordGameResult: (gameType: string, isWin: boolean) => {
+        set((state: UserStoreState) => {
           const newStats = { ...state.stats };
           newStats.totalGamesPlayed++;
 
@@ -112,8 +112,8 @@ export const useUserStore = create<UserStoreState>()(
         });
       },
 
-      recordRoundResult: (eliminatedAt) => {
-        set((state) => {
+      recordRoundResult: (eliminatedAt: number) => {
+        set((state: UserStoreState) => {
           const newStats = { ...state.stats };
 
           if (eliminatedAt === 1) {

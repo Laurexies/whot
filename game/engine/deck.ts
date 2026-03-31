@@ -3,7 +3,7 @@
  * Handles deck creation, shuffling, and card dealing
  */
 
-import { Card, CardNumber, CardShape, Player } from "./types";
+import type { Card, CardNumber, CardShape, Player } from "./types";
 
 export class DeckEngine {
   // Create a fresh deck of Whot cards

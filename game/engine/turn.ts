@@ -6,7 +6,7 @@
 import { AIEngine } from "./ai";
 import { DeckEngine } from "./deck";
 import { RuleEngine } from "./rules";
-import { Card, GameState, GameStatus, Player } from "./types";
+import type { Card, GameState, GameStatus, Player } from "./types";
 
 export interface PlayCardResult {
   gameState: GameState;

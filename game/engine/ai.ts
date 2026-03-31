@@ -5,7 +5,7 @@
 
 import { DeckEngine } from "./deck";
 import { RuleEngine } from "./rules";
-import { Card, GameState, Player } from "./types";
+import type { Card, GameState, Player } from "./types";
 
 export class AIEngine {
   /**

@@ -3,13 +3,7 @@
  */
 
 import React, { useEffect } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  Animated,
-  Easing,
-} from "react-native";
+import { Animated, Easing, StyleSheet, Text, View } from "react-native";
 
 /**
  * Confetti Animation Component
@@ -20,9 +14,7 @@ export function ConfettiAnimation() {
     left: Math.random() * 100,
     delay: Math.random() * 100,
     duration: 2000 + Math.random() * 1000,
-    emoji: ["🎉", "🎊", "🏆", "⭐", "✨"][
-      Math.floor(Math.random() * 5)
-    ],
+    emoji: ["🎉", "🎊", "🏆", "⭐", "✨"][Math.floor(Math.random() * 5)],
   }));
 
   return (
@@ -122,7 +114,7 @@ export function PulseAnimation({
           duration: 500,
           useNativeDriver: true,
         }),
-      ])
+      ]),
     ).start();
   }, [active, pulseValue]);
 
@@ -167,7 +159,7 @@ export function GlowAnimation({
           duration: 600,
           useNativeDriver: false,
         }),
-      ])
+      ]),
     ).start();
   }, [active, glowValue]);
 
@@ -336,7 +328,7 @@ export function BounceAnimation({
           useNativeDriver: true,
           easing: Easing.in(Easing.cubic),
         }),
-      ])
+      ]),
     ).start();
   }, [active, bounceValue]);
 

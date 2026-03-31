@@ -3,13 +3,9 @@
  */
 
 import { TurnManager } from "@engine/turn";
-import {
-    Card,
-    GameSettings,
-    GameState,
-    Player
-} from "@engine/types";
+import type { Card, CardShape, GameSettings, GameState, Player } from "@engine/types";
 import { create } from "zustand";
+import type { StateCreator } from "zustand";
 
 interface GameStoreState {
   // Game state
@@ -35,7 +31,7 @@ interface GameStoreState {
   canPlayCard: (card: Card) => boolean;
 }
 
-export const useGameStore = create<GameStoreState>((set, get) => ({
+export const useGameStore = create<GameStoreState>(((set, get) => ({
   gameState: null,
   settings: {
     enablePickThree: false,
@@ -46,7 +42,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
     playerCount: 4,
   },
 
-  initializeGame: (players, settings) => {
+  initializeGame: (players: Player[], settings: GameSettings) => {
     const gameState = TurnManager.initializeGame(
       players,
       settings.enablePickThree,
@@ -54,7 +50,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
     set({ gameState, settings });
   },
 
-  playCard: (playerIndex, card, chosenShape) => {
+  playCard: (playerIndex: number, card: Card, chosenShape?: CardShape) => {
     const { gameState } = get();
     if (!gameState) return;
 
@@ -78,7 +74,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
     }
   },
 
-  drawCards: (playerIndex, count) => {
+  drawCards: (playerIndex: number, count: number) => {
     const { gameState } = get();
     if (!gameState) return;
 
@@ -118,8 +114,8 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
     }
   },
 
-  updateSettings: (newSettings) => {
-    set((state) => ({
+  updateSettings: (newSettings: Partial<GameSettings>) => {
+    set((state: GameStoreState) => ({
       settings: { ...state.settings, ...newSettings },
     }));
   },
@@ -136,7 +132,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
     return TurnManager.getAlivePlayersCount(gameState);
   },
 
-  getPlayerHandValue: (playerId) => {
+  getPlayerHandValue: (playerId: string) => {
     const { gameState } = get();
     if (!gameState) return 0;
 
@@ -146,7 +142,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
     return TurnManager.getPlayerHandValue(player);
   },
 
-  canPlayCard: (card) => {
+  canPlayCard: (card: Card) => {
     const { gameState } = get();
     if (!gameState || !gameState.topCard) return true;
 
